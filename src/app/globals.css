@@ -1,0 +1,1684 @@
+@import "tailwindcss";
+
+@custom-variant dark {
+  &:where(:root:has(> head > meta[name="color-scheme"][content="dark"]) *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:has(> head > meta[name="color-scheme"][content="light dark"]) *) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg-light: #ffffff;
+  --bg-dark: #070b14;
+  --surface-light: #ffffff;
+  --surface-dark: #0f172a;
+  --surface-muted-light: #f1f5f9;
+  --surface-muted-dark: #162033;
+  --text-light: #0f172a;
+  --text-dark: #f1f5f9;
+  --text-muted-light: #475569;
+  --text-muted-dark: #94a3b8;
+  --border-light: #e2e8f0;
+  --border-dark: #1e293b;
+
+  /* Soft layered elevation shadows */
+  --shadow-card-light: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px -6px rgba(15, 23, 42, 0.07);
+  --shadow-card-hover-light: 0 6px 14px rgba(15, 23, 42, 0.06), 0 18px 34px -8px rgba(15, 23, 42, 0.14);
+  --shadow-elevated-light: 0 12px 32px -8px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06);
+
+  --shadow-card-dark: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 22px -6px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover-dark: 0 8px 18px rgba(0, 0, 0, 0.5), 0 22px 40px -10px rgba(0, 0, 0, 0.65);
+  --shadow-elevated-dark: 0 18px 40px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(148, 163, 184, 0.08);
+
+  --motion-fast: 150ms;
+  --motion-base: 220ms;
+  --motion-page: 280ms;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Softer, calmer green accent */
+  --accent-light: #34b888;
+  --accent-dark: #6ee7b7;
+  --btn-green-light: #34b888;
+  --btn-green-dark: #2ea579;
+  --btn-green-hover-light: #299c72;
+  --btn-green-hover-dark: #258d67;
+  --secondary-light: #14B8A6;
+  --secondary-dark: #2DD4BF;
+
+  /* Pastel KPI card tokens */
+  --kpi-blue: linear-gradient(145deg, #e0e9ff 0%, #ffffff 100%);
+  --kpi-peach: linear-gradient(145deg, #fff0d6 0%, #ffffff 100%);
+  --kpi-purple: linear-gradient(145deg, #efe7ff 0%, #ffffff 100%);
+  --kpi-mint: linear-gradient(145deg, #d9f5ed 0%, #ffffff 100%);
+  --kpi-rose: linear-gradient(145deg, #ffe4e8 0%, #ffffff 100%);
+  --kpi-cyan: linear-gradient(145deg, #d8f4f1 0%, #ffffff 100%);
+  --kpi-indigo: linear-gradient(145deg, #e4e9ff 0%, #ffffff 100%);
+  --kpi-lime: linear-gradient(145deg, #e7f6d8 0%, #ffffff 100%);
+
+  --background: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-muted: var(--surface-muted-light);
+  --foreground: var(--text-light);
+  --muted: var(--text-muted-light);
+  --border: var(--border-light);
+  --accent: var(--accent-light);
+  --btn-green: var(--btn-green-light);
+  --btn-green-hover: var(--btn-green-hover-light);
+  --shadow-card: var(--shadow-card-light);
+  --shadow-card-hover: var(--shadow-card-hover-light);
+  --shadow-elevated: var(--shadow-elevated-light);
+
+  --scrollbar-track: #e2e8f0;
+  --scrollbar-thumb: #64748b;
+
+  @media (prefers-color-scheme: dark) {
+    --background: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-muted: var(--surface-muted-dark);
+    --foreground: var(--text-dark);
+    --muted: var(--text-muted-dark);
+    --border: var(--border-dark);
+    --accent: var(--accent-dark);
+    --btn-green: var(--btn-green-dark);
+    --btn-green-hover: var(--btn-green-hover-dark);
+    --shadow-card: var(--shadow-card-dark);
+    --shadow-card-hover: var(--shadow-card-hover-dark);
+    --shadow-elevated: var(--shadow-elevated-dark);
+    --scrollbar-track: #0f172a;
+    --scrollbar-thumb: #475569;
+
+    --kpi-blue: linear-gradient(145deg, #1e2b4a 0%, #0f172a 100%);
+    --kpi-peach: linear-gradient(145deg, #432817 0%, #0f172a 100%);
+    --kpi-purple: linear-gradient(145deg, #352249 0%, #0f172a 100%);
+    --kpi-mint: linear-gradient(145deg, #163c34 0%, #0f172a 100%);
+    --kpi-rose: linear-gradient(145deg, #451d2a 0%, #0f172a 100%);
+    --kpi-cyan: linear-gradient(145deg, #163b40 0%, #0f172a 100%);
+    --kpi-indigo: linear-gradient(145deg, #252b50 0%, #0f172a 100%);
+    --kpi-lime: linear-gradient(145deg, #2d3b20 0%, #0f172a 100%);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --background: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+    --foreground: light-dark(var(--text-light), var(--text-dark));
+    --muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --btn-green: light-dark(var(--btn-green-light), var(--btn-green-dark));
+    --btn-green-hover: light-dark(var(--btn-green-hover-light), var(--btn-green-hover-dark));
+    --scrollbar-track: light-dark(#e2e8f0, #0f172a);
+    --scrollbar-thumb: light-dark(#64748b, #475569);
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+    --shadow-card: var(--shadow-card-dark);
+    --shadow-card-hover: var(--shadow-card-hover-dark);
+    --shadow-elevated: var(--shadow-elevated-dark);
+    --kpi-blue: linear-gradient(145deg, #1e2b4a 0%, #0f172a 100%);
+    --kpi-peach: linear-gradient(145deg, #432817 0%, #0f172a 100%);
+    --kpi-purple: linear-gradient(145deg, #352249 0%, #0f172a 100%);
+    --kpi-mint: linear-gradient(145deg, #163c34 0%, #0f172a 100%);
+    --kpi-rose: linear-gradient(145deg, #451d2a 0%, #0f172a 100%);
+    --kpi-cyan: linear-gradient(145deg, #163b40 0%, #0f172a 100%);
+    --kpi-indigo: linear-gradient(145deg, #252b50 0%, #0f172a 100%);
+    --kpi-lime: linear-gradient(145deg, #2d3b20 0%, #0f172a 100%);
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+    --shadow-card: var(--shadow-card-light);
+    --shadow-card-hover: var(--shadow-card-hover-light);
+    --shadow-elevated: var(--shadow-elevated-light);
+    --kpi-blue: linear-gradient(145deg, #e0e9ff 0%, #ffffff 100%);
+    --kpi-peach: linear-gradient(145deg, #fff0d6 0%, #ffffff 100%);
+    --kpi-purple: linear-gradient(145deg, #efe7ff 0%, #ffffff 100%);
+    --kpi-mint: linear-gradient(145deg, #d9f5ed 0%, #ffffff 100%);
+    --kpi-rose: linear-gradient(145deg, #ffe4e8 0%, #ffffff 100%);
+    --kpi-cyan: linear-gradient(145deg, #d8f4f1 0%, #ffffff 100%);
+    --kpi-indigo: linear-gradient(145deg, #e4e9ff 0%, #ffffff 100%);
+    --kpi-lime: linear-gradient(145deg, #e7f6d8 0%, #ffffff 100%);
+  }
+
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-plus-jakarta);
+  --font-mono: var(--font-geist-mono);
+  --text-caption: 0.75rem;
+  --text-body: 0.875rem;
+  --text-control: 0.875rem;
+  --text-subtitle: 1rem;
+  --text-section: 1.125rem;
+  --text-page: 1.5rem;
+  --text-display: 1.875rem;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+h1 {
+  color: #0f1728;
+  font-family:
+    var(--font-plus-jakarta),
+    "plusJakarta Fallback",
+    "Plus Jakarta Sans",
+    inter,
+    "inter Fallback",
+    Inter,
+    manrope,
+    "manrope Fallback",
+    Manrope,
+    sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 26px;
+  letter-spacing: -0.43px;
+}
+
+@supports (color: light-dark(#fff, #000)) {
+  h1 {
+    color: light-dark(#0f1728, #f1f5f9);
+  }
+}
+
+/* Shared visual hierarchy: use these semantic sizes instead of ad-hoc Tailwind sizes. */
+.pf-text-caption {
+  font-size: var(--text-caption);
+  line-height: 1rem;
+}
+.pf-text-body {
+  font-size: var(--text-body);
+  line-height: 1.25rem;
+}
+.pf-text-control {
+  font-size: var(--text-control);
+  line-height: 1.25rem;
+}
+.pf-text-subtitle {
+  font-size: var(--text-subtitle);
+  line-height: 1.5rem;
+}
+.pf-text-section {
+  font-size: var(--text-section);
+  line-height: 1.75rem;
+}
+.pf-text-page {
+  font-size: var(--text-page);
+  line-height: 2rem;
+}
+.pf-text-display {
+  font-size: var(--text-display);
+  line-height: 2.25rem;
+}
+
+.pf-shadow-card {
+  box-shadow: var(--shadow-card);
+}
+.pf-shadow-card-hover {
+  box-shadow: var(--shadow-card-hover);
+}
+.pf-shadow-elevated {
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Cards, elevation & smooth micro-interactions */
+.pf-card {
+  box-shadow: var(--shadow-card);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+
+.pf-card-hover {
+  box-shadow: var(--shadow-card);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, filter 0.2s ease;
+  will-change: transform;
+}
+
+.pf-card-hover:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-card-hover:hover {
+    transform: translateY(-3px) scale(1.005);
+  }
+
+  .pf-card-hover:active {
+    transform: translateY(-1px) scale(0.998);
+  }
+
+  @keyframes pfFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .pf-animate-in {
+    animation: pfFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.pf-shadow-elevated {
+  box-shadow: var(--shadow-elevated);
+}
+
+.pf-btn-primary {
+  background-color: var(--btn-green);
+  color: #ffffff;
+  box-shadow: 0 2px 8px -2px rgba(52, 184, 136, 0.35);
+  transition: background-color var(--motion-fast) ease, transform var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease, opacity var(--motion-fast) ease;
+}
+
+.pf-btn-primary:hover:not(:disabled) {
+  background-color: var(--btn-green-hover);
+  box-shadow: 0 6px 16px -4px rgba(52, 184, 136, 0.45);
+}
+
+.pf-btn-primary:active:not(:disabled),
+button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.kpi-pastel-blue {
+  background: var(--kpi-blue);
+  box-shadow: var(--shadow-card);
+}
+.kpi-pastel-peach {
+  background: var(--kpi-peach);
+  box-shadow: var(--shadow-card);
+}
+.kpi-pastel-purple {
+  background: var(--kpi-purple);
+  box-shadow: var(--shadow-card);
+}
+.kpi-pastel-mint {
+  background: var(--kpi-mint);
+  box-shadow: var(--shadow-card);
+}
+.kpi-pastel-rose {
+  background: var(--kpi-rose);
+  box-shadow: var(--shadow-card);
+}
+.kpi-pastel-cyan {
+  background: var(--kpi-cyan);
+  box-shadow: var(--shadow-card);
+}
+.kpi-pastel-indigo {
+  background: var(--kpi-indigo);
+  box-shadow: var(--shadow-card);
+}
+.kpi-pastel-lime {
+  background: var(--kpi-lime);
+  box-shadow: var(--shadow-card);
+}
+
+.dashboard-content {
+  background:
+    radial-gradient(ellipse at 82% 5%, color-mix(in srgb, #5c7cff 8%, var(--background)) 0%, transparent 36%),
+    linear-gradient(
+      112deg,
+      color-mix(in srgb, #6366f1 6%, var(--background)) 0%,
+      var(--background) 48%,
+      color-mix(in srgb, #5c7cff 5%, var(--background)) 100%
+    );
+}
+
+.dashboard-content > div:not(.forex-dashboard) > :is(header, div:first-child):has(h1) {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: linear-gradient(
+    110deg,
+    var(--surface) 0%,
+    color-mix(in srgb, #e0e9ff 12%, var(--surface)) 52%,
+    color-mix(in srgb, #dbe2ff 18%, var(--surface)) 100%
+  );
+  box-shadow: var(--shadow-card);
+  transition:
+    box-shadow var(--motion-base) var(--ease-smooth),
+    transform var(--motion-base) var(--ease-smooth),
+    border-color var(--motion-base) ease;
+}
+
+.dashboard-content > div:not(.forex-dashboard) > :is(header, div:first-child):has(h1) h1 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.dashboard-content > div:not(.forex-dashboard) > :is(header, div:first-child):has(h1) p {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .dashboard-content > div:not(.forex-dashboard) > :is(header, div:first-child):has(h1) h1 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}
+
+.dashboard-content h2 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+}
+
+.dashboard-content h3 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard-content > div:not(.forex-dashboard) > :is(header, div:first-child):has(h1):hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+}
+
+:is(
+  .kpi-pastel-blue,
+  .kpi-pastel-peach,
+  .kpi-pastel-purple,
+  .kpi-pastel-mint,
+  .kpi-pastel-rose,
+  .kpi-pastel-cyan,
+  .kpi-pastel-indigo,
+  .kpi-pastel-lime
+) {
+  transition:
+    box-shadow var(--motion-base) var(--ease-smooth),
+    transform var(--motion-base) var(--ease-smooth),
+    border-color var(--motion-base) ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    .kpi-pastel-blue,
+    .kpi-pastel-peach,
+    .kpi-pastel-purple,
+    .kpi-pastel-mint,
+    .kpi-pastel-rose,
+    .kpi-pastel-cyan,
+    .kpi-pastel-indigo,
+    .kpi-pastel-lime
+  ):hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-3px);
+  }
+}
+
+:is(.kpi-pastel-mint) > p:first-child,
+.kpi-pastel-mint div > p:first-child { color: color-mix(in srgb, #176b58 65%, var(--foreground)); }
+:is(.kpi-pastel-blue) > p:first-child,
+.kpi-pastel-blue div > p:first-child { color: color-mix(in srgb, #3a57d5 65%, var(--foreground)); }
+:is(.kpi-pastel-peach) > p:first-child,
+.kpi-pastel-peach div > p:first-child { color: color-mix(in srgb, #8a4b08 65%, var(--foreground)); }
+:is(.kpi-pastel-lime) > p:first-child,
+.kpi-pastel-lime div > p:first-child { color: color-mix(in srgb, #476d18 65%, var(--foreground)); }
+:is(.kpi-pastel-cyan) > p:first-child,
+.kpi-pastel-cyan div > p:first-child { color: color-mix(in srgb, #16665f 65%, var(--foreground)); }
+:is(.kpi-pastel-indigo) > p:first-child,
+.kpi-pastel-indigo div > p:first-child { color: color-mix(in srgb, #3a57d5 65%, var(--foreground)); }
+:is(.kpi-pastel-purple) > p:first-child,
+.kpi-pastel-purple div > p:first-child { color: color-mix(in srgb, #3a57d5 65%, var(--foreground)); }
+:is(.kpi-pastel-rose) > p:first-child,
+.kpi-pastel-rose div > p:first-child { color: color-mix(in srgb, #a33b55 65%, var(--foreground)); }
+
+:is(
+  .kpi-pastel-blue,
+  .kpi-pastel-peach,
+  .kpi-pastel-purple,
+  .kpi-pastel-mint,
+  .kpi-pastel-rose,
+  .kpi-pastel-cyan,
+  .kpi-pastel-indigo,
+  .kpi-pastel-lime
+) > p:first-child,
+:is(
+  .kpi-pastel-blue,
+  .kpi-pastel-peach,
+  .kpi-pastel-purple,
+  .kpi-pastel-mint,
+  .kpi-pastel-rose,
+  .kpi-pastel-cyan,
+  .kpi-pastel-indigo,
+  .kpi-pastel-lime
+) div > p:first-child {
+  font-size: 0.71875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+}
+
+:is(
+  .kpi-pastel-blue,
+  .kpi-pastel-peach,
+  .kpi-pastel-purple,
+  .kpi-pastel-mint,
+  .kpi-pastel-rose,
+  .kpi-pastel-cyan,
+  .kpi-pastel-indigo,
+  .kpi-pastel-lime
+) div > p:nth-child(2) {
+  color: var(--foreground);
+}
+
+:is(
+  .kpi-pastel-blue,
+  .kpi-pastel-peach,
+  .kpi-pastel-purple,
+  .kpi-pastel-mint,
+  .kpi-pastel-rose,
+  .kpi-pastel-cyan,
+  .kpi-pastel-indigo,
+  .kpi-pastel-lime
+) > p:nth-child(2) {
+  color: var(--foreground);
+}
+
+:is(
+  .kpi-pastel-blue,
+  .kpi-pastel-peach,
+  .kpi-pastel-purple,
+  .kpi-pastel-mint,
+  .kpi-pastel-rose,
+  .kpi-pastel-cyan,
+  .kpi-pastel-indigo,
+  .kpi-pastel-lime
+) > p:nth-child(2),
+:is(
+  .kpi-pastel-blue,
+  .kpi-pastel-peach,
+  .kpi-pastel-purple,
+  .kpi-pastel-mint,
+  .kpi-pastel-rose,
+  .kpi-pastel-cyan,
+  .kpi-pastel-indigo,
+  .kpi-pastel-lime
+) div > p:nth-child(2) {
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(
+  .kpi-pastel-blue,
+  .kpi-pastel-peach,
+  .kpi-pastel-purple,
+  .kpi-pastel-mint,
+  .kpi-pastel-rose,
+  .kpi-pastel-cyan,
+  .kpi-pastel-indigo,
+  .kpi-pastel-lime
+) div > p:last-child:nth-child(n + 3) {
+  color: var(--muted);
+}
+
+:is(
+  .kpi-pastel-blue,
+  .kpi-pastel-peach,
+  .kpi-pastel-purple,
+  .kpi-pastel-mint,
+  .kpi-pastel-rose,
+  .kpi-pastel-cyan,
+  .kpi-pastel-indigo,
+  .kpi-pastel-lime
+) > p:last-child:nth-child(n + 3) {
+  color: var(--muted);
+}
+
+:is(
+  .kpi-pastel-blue,
+  .kpi-pastel-peach,
+  .kpi-pastel-purple,
+  .kpi-pastel-mint,
+  .kpi-pastel-rose,
+  .kpi-pastel-cyan,
+  .kpi-pastel-indigo,
+  .kpi-pastel-lime
+) > p:last-child:nth-child(n + 3),
+:is(
+  .kpi-pastel-blue,
+  .kpi-pastel-peach,
+  .kpi-pastel-purple,
+  .kpi-pastel-mint,
+  .kpi-pastel-rose,
+  .kpi-pastel-cyan,
+  .kpi-pastel-indigo,
+  .kpi-pastel-lime
+) div > p:last-child:nth-child(n + 3) {
+  font-size: 0.65625rem;
+  line-height: 1rem;
+}
+
+.forex-dashboard {
+  position: relative;
+  isolation: isolate;
+  border-radius: 1.75rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 1rem 1.25rem 1.5rem;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(92, 124, 255, 0.14), rgba(0, 0, 0, 0) 36%),
+    radial-gradient(circle at 84% 8%, rgba(18, 214, 160, 0.14), rgba(0, 0, 0, 0) 28%),
+    linear-gradient(rgba(255, 255, 255, 0.96), rgba(241, 245, 251, 0.92));
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.08);
+}
+
+.forex-dashboard > header {
+  background-color: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(18px);
+  border-color: rgba(15, 23, 42, 0.08);
+  border-radius: 1.5rem;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.08);
+}
+
+.forex-glass-card {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(241, 245, 251, 0.94));
+  border-color: rgba(15, 23, 42, 0.08);
+  border-radius: 1.5rem;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.08);
+}
+
+.forex-kpi-card {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+.forex-kpi-card::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -22px;
+  inset-inline-end: -22px;
+  width: 78px;
+  height: 78px;
+  border-radius: 999px;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(92, 124, 255, 0.14), rgba(0, 0, 0, 0) 65%);
+}
+
+.forex-kpi-title {
+  color: rgba(15, 23, 40, 0.72);
+}
+
+.forex-kpi-value {
+  color: #0f1728;
+}
+
+.forex-kpi-sub {
+  color: rgba(15, 23, 40, 0.5);
+}
+
+.forex-kpi-teal {
+  background-image: linear-gradient(rgba(97, 225, 204, 0.28), rgba(255, 255, 255, 0.94));
+  border-color: rgba(47, 182, 157, 0.26);
+}
+.forex-kpi-badge-teal {
+  background-image: linear-gradient(135deg, rgba(15, 157, 115, 0.18), rgba(97, 225, 204, 0.2));
+  color: #4f7cf7;
+}
+
+.forex-kpi-blue {
+  background-image: linear-gradient(rgba(147, 165, 255, 0.28), rgba(255, 255, 255, 0.94));
+  border-color: rgba(86, 126, 241, 0.24);
+}
+.forex-kpi-badge-blue {
+  background-image: linear-gradient(135deg, rgba(79, 124, 247, 0.18), rgba(147, 165, 255, 0.22));
+  color: #4f7cf7;
+}
+
+.forex-kpi-amber {
+  background-image: linear-gradient(rgba(255, 213, 120, 0.34), rgba(255, 255, 255, 0.94));
+  border-color: rgba(240, 174, 57, 0.22);
+}
+.forex-kpi-badge-amber {
+  background-image: linear-gradient(135deg, rgba(245, 177, 76, 0.2), rgba(255, 221, 138, 0.24));
+  color: #4f7cf7;
+}
+
+.forex-kpi-lime {
+  background-image: linear-gradient(rgba(168, 230, 103, 0.34), rgba(255, 255, 255, 0.96));
+  border-color: rgba(122, 194, 54, 0.22);
+}
+.forex-kpi-badge-lime {
+  background-image: linear-gradient(135deg, rgba(122, 194, 54, 0.18), rgba(186, 233, 93, 0.24));
+  color: #4f7cf7;
+}
+
+/* Accordion sidebar using native <details> & ::details-content */
+.nav-accordion summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.nav-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-accordion summary .nav-chevron {
+  transition: rotate 0.2s ease;
+}
+
+.nav-accordion details[open] > summary .nav-chevron {
+  rotate: 90deg;
+}
+
+.nav-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.nav-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-accordion details::details-content {
+    transition: block-size var(--motion-base) ease, content-visibility var(--motion-base) ease;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Accessible focus indicator */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .income-report-print,
+  .income-report-print *,
+  .forex-analytics-print,
+  .forex-analytics-print * {
+    visibility: visible !important;
+  }
+
+  .income-report-print,
+  .forex-analytics-print {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .income-report-print [data-no-print],
+  .forex-analytics-print [data-no-print] {
+    display: none !important;
+  }
+
+  .income-report-print .max-h-96,
+  .forex-analytics-print .max-h-96 {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* Visually hidden utility keeping elements in the accessibility tree */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Modern form control baseline & post-interaction validation */
+.signin-page {
+  color-scheme: light;
+  --background: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-muted: var(--surface-muted-light);
+  --foreground: var(--text-light);
+  --muted: var(--text-muted-light);
+  --border: var(--border-light);
+  --accent: var(--accent-light);
+  --btn-green: var(--btn-green-light);
+  --btn-green-hover: var(--btn-green-hover-light);
+}
+
+.pf-input {
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--foreground);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pf-input.pf-input-with-icon {
+  padding-left: 2.5rem;
+}
+
+.pf-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #dc2626;
+}
+
+.pf-input:user-valid {
+  border-color: var(--accent);
+}
+
+dialog.pf-dialog.forex-trade-dialog {
+  max-width: min(46rem, calc(100dvw - 2rem));
+  background-color: var(--surface-muted);
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+dialog.pf-dialog.forex-trade-dialog::-webkit-scrollbar,
+dialog.pf-dialog.forex-trade-dialog > div > div:last-child::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+dialog.pf-dialog.forex-trade-dialog > div > div:last-child {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+dialog.pf-dialog.forex-trade-dialog > div > div:first-child {
+  border-bottom: 0;
+}
+
+dialog.pf-dialog.forex-trade-dialog > div > div:first-child > button {
+  border-color: transparent;
+  background-color: transparent;
+}
+
+dialog.pf-dialog.forex-confirm-dialog {
+  max-width: min(50rem, calc(100dvw - 2rem));
+  background-color: var(--surface-muted);
+}
+
+dialog.pf-dialog.forex-confirm-dialog > div > div:first-child {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 0;
+  padding: 2rem 3.5rem 1rem;
+  text-align: center;
+}
+
+dialog.pf-dialog.forex-confirm-dialog > div > div:first-child > div {
+  align-items: center;
+}
+
+dialog.pf-dialog.forex-confirm-dialog h1 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+dialog.pf-dialog.forex-confirm-dialog > div > div:first-child > button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  border-color: transparent;
+  background-color: transparent;
+}
+
+dialog.pf-dialog.forex-trade-view-dialog {
+  max-width: min(34rem, calc(100dvw - 2rem));
+  background-color: var(--surface-muted);
+}
+
+dialog.pf-dialog.forex-trade-view-dialog > div > div:first-child {
+  align-items: flex-start;
+  border-bottom: 0;
+  padding: 1.25rem 1.5rem 0.75rem;
+}
+
+dialog.pf-dialog.forex-trade-view-dialog > div > div:first-child > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+dialog.pf-dialog.forex-trade-view-dialog h1 {
+  width: 100%;
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+}
+
+dialog.pf-dialog.forex-trade-view-dialog > div > div:first-child > button {
+  border-color: transparent;
+  background-color: transparent;
+}
+
+dialog.pf-dialog.forex-trade-edit-details-dialog {
+  width: min(35rem, calc(100dvw - 1.5rem));
+  max-width: min(35rem, calc(100dvw - 1.5rem));
+  max-height: min(92dvh, 58rem);
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(180deg, #eff2f5 0%, #e9edf1 100%);
+  color: #0f1728;
+  box-shadow:
+    0 24px 64px -16px rgba(15, 23, 42, 0.24),
+    0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+dialog.pf-dialog.forex-trade-edit-details-dialog::-webkit-scrollbar,
+dialog.pf-dialog.forex-trade-edit-details-dialog > div::-webkit-scrollbar,
+dialog.pf-dialog.forex-trade-edit-details-dialog > div > div:last-child::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+dialog.pf-dialog.forex-trade-edit-details-dialog > div {
+  max-height: min(92dvh, 58rem);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+dialog.pf-dialog.forex-trade-edit-details-dialog > div > div:first-child {
+  align-items: flex-start;
+  border-bottom: 0;
+  padding: 1.5rem 4rem 0.5rem 1.75rem;
+}
+
+dialog.pf-dialog.forex-trade-edit-details-dialog > div > div:first-child > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+dialog.pf-dialog.forex-trade-edit-details-dialog > div > div:first-child > button {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 20;
+  height: 2.25rem;
+  width: 2.25rem;
+  border-radius: 9999px;
+  border-color: transparent;
+  background-color: rgba(15, 23, 42, 0.06);
+  color: #64748b;
+}
+
+dialog.pf-dialog.forex-trade-edit-details-dialog > div > div:first-child > button:hover {
+  background-color: rgba(15, 23, 42, 0.12);
+  color: #0f1728;
+}
+
+dialog.pf-dialog.forex-trade-edit-details-dialog > div > div:last-child {
+  flex: 0 0 auto;
+  overflow: visible;
+  padding: 0.5rem 1.75rem 1.5rem;
+}
+
+@media (max-width: 640px) {
+  dialog.pf-dialog.forex-trade-edit-details-dialog > div > div:first-child {
+    padding: 1.25rem 3.5rem 0.5rem 1.25rem;
+  }
+  dialog.pf-dialog.forex-trade-edit-details-dialog > div > div:first-child > button {
+    top: 1rem;
+    right: 1rem;
+  }
+  dialog.pf-dialog.forex-trade-edit-details-dialog > div > div:last-child {
+    padding: 0.5rem 1.25rem 1.25rem;
+  }
+}
+
+dialog.pf-dialog.forex-settings-dialog {
+  width: min(56rem, calc(100dvw - 1.5rem));
+  max-width: min(56rem, calc(100dvw - 1.5rem));
+  max-height: min(92dvh, 42rem);
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: #ffffff;
+  color: #0f1728;
+  box-shadow:
+    0 24px 70px -16px rgba(15, 23, 42, 0.25),
+    0 0 0 1px rgba(15, 23, 42, 0.04);
+}
+
+dialog.pf-dialog.forex-settings-dialog::-webkit-scrollbar,
+dialog.pf-dialog.forex-settings-dialog > div::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+dialog.pf-dialog.forex-settings-dialog > div {
+  max-height: min(92dvh, 42rem);
+  min-height: 0;
+  overflow: hidden;
+}
+
+dialog.pf-dialog.forex-settings-dialog > div > div:first-child {
+  display: none;
+}
+
+dialog.pf-dialog.forex-settings-dialog > div > div:last-child {
+  padding: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+dialog.pf-dialog.forex-cert-dialog {
+  width: min(30.5rem, calc(100dvw - 1.5rem));
+  max-width: min(30.5rem, calc(100dvw - 1.5rem));
+  max-height: min(94dvh, 60rem);
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: #ffffff;
+  color: #0f1728;
+  box-shadow:
+    0 24px 64px -16px rgba(15, 23, 42, 0.24),
+    0 0 0 1px rgba(15, 23, 42, 0.04);
+}
+
+dialog.pf-dialog.forex-cert-dialog::-webkit-scrollbar,
+dialog.pf-dialog.forex-cert-dialog > div::-webkit-scrollbar,
+dialog.pf-dialog.forex-cert-dialog > div > div:last-child::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+dialog.pf-dialog.forex-cert-dialog > div {
+  max-height: min(94dvh, 60rem);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+dialog.pf-dialog.forex-cert-dialog > div > div:first-child {
+  align-items: center;
+  border-bottom: 0;
+  padding: 1.35rem 3.5rem 0.5rem 1.5rem;
+}
+
+dialog.pf-dialog.forex-cert-dialog h1 {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f1728;
+}
+
+dialog.pf-dialog.forex-cert-dialog > div > div:first-child > button {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  z-index: 20;
+  height: 2rem;
+  width: 2rem;
+  border-radius: 9999px;
+  border-color: transparent;
+  background-color: transparent;
+  color: #64748b;
+}
+
+dialog.pf-dialog.forex-cert-dialog > div > div:first-child > button:hover {
+  background-color: rgba(15, 23, 42, 0.06);
+  color: #0f1728;
+}
+
+dialog.pf-dialog.forex-cert-dialog > div > div:last-child {
+  flex: 0 0 auto;
+  overflow: visible;
+  padding: 0.5rem 1.5rem 1.5rem;
+}
+
+@media (max-width: 640px) {
+  dialog.pf-dialog.forex-cert-dialog > div > div:first-child {
+    padding: 1.25rem 3.25rem 0.5rem 1.25rem;
+  }
+  dialog.pf-dialog.forex-cert-dialog > div > div:last-child {
+    padding: 0.5rem 1.25rem 1.25rem;
+  }
+}
+
+dialog.pf-dialog.forex-payout-dialog {
+  width: min(46rem, calc(100dvw - 1.5rem));
+  max-width: min(46rem, calc(100dvw - 1.5rem));
+  max-height: min(92dvh, 56rem);
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(180deg, #eceff1 0%, #e5e8ec 100%);
+  color: #0f1728;
+  box-shadow:
+    0 24px 64px -16px rgba(15, 23, 42, 0.24),
+    0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+dialog.pf-dialog.forex-payout-dialog::-webkit-scrollbar,
+dialog.pf-dialog.forex-payout-dialog > div::-webkit-scrollbar,
+dialog.pf-dialog.forex-payout-dialog > div > div:last-child::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+dialog.pf-dialog.forex-payout-dialog > div {
+  max-height: min(92dvh, 56rem);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+dialog.pf-dialog.forex-payout-dialog > div > div:first-child {
+  align-items: center;
+  border-bottom: 0;
+  padding: 1.5rem 4rem 0.5rem 1.75rem;
+}
+
+dialog.pf-dialog.forex-payout-dialog h1 {
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f1728;
+}
+
+dialog.pf-dialog.forex-payout-dialog > div > div:first-child > button {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 20;
+  height: 2rem;
+  width: 2rem;
+  border-radius: 9999px;
+  border-color: transparent;
+  background-color: rgba(15, 23, 42, 0.05);
+  color: #64748b;
+}
+
+dialog.pf-dialog.forex-payout-dialog > div > div:first-child > button:hover {
+  background-color: rgba(15, 23, 42, 0.1);
+  color: #0f1728;
+}
+
+dialog.pf-dialog.forex-payout-dialog > div > div:last-child {
+  flex: 0 0 auto;
+  overflow: visible;
+  padding: 0.75rem 1.75rem 1.75rem;
+}
+
+@media (max-width: 640px) {
+  dialog.pf-dialog.forex-payout-dialog > div > div:first-child {
+    padding: 1.25rem 3.5rem 0.5rem 1.25rem;
+  }
+  dialog.pf-dialog.forex-payout-dialog > div > div:first-child > button {
+    top: 1rem;
+    right: 1rem;
+  }
+  dialog.pf-dialog.forex-payout-dialog > div > div:last-child {
+    padding: 0.75rem 1.25rem 1.25rem;
+  }
+}
+
+dialog.pf-dialog.forex-phase-passed-dialog {
+  width: min(24.5rem, calc(100dvw - 1.5rem));
+  max-width: min(24.5rem, calc(100dvw - 1.5rem));
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, #eff3f5 0%, #e9eef2 100%);
+  color: #0f1728;
+  box-shadow:
+    0 24px 70px -12px rgba(15, 23, 42, 0.34),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+dialog.pf-dialog.forex-account-dialog {
+  width: min(33.5rem, calc(100dvw - 1.5rem));
+  max-width: min(33.5rem, calc(100dvw - 1.5rem));
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, #f3f5f8 0%, #eef1f5 100%);
+  color: #0f1728;
+  box-shadow:
+    0 24px 60px -12px rgba(15, 23, 42, 0.22),
+    0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+dialog.pf-dialog.forex-account-dialog > div > div:first-child {
+  align-items: center;
+  border-bottom: 0;
+  padding: 1.5rem 1.75rem 0.5rem;
+}
+
+dialog.pf-dialog.forex-account-dialog h1 {
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f1728;
+}
+
+dialog.pf-dialog.forex-account-dialog > div > div:first-child > button {
+  height: 2rem;
+  width: 2rem;
+  border-color: transparent;
+  background-color: transparent;
+  color: #64748b;
+  border-radius: 9999px;
+}
+
+dialog.pf-dialog.forex-account-dialog > div > div:first-child > button:hover {
+  background-color: rgba(15, 23, 42, 0.06);
+  color: #0f1728;
+}
+
+dialog.pf-dialog.forex-account-dialog > div > div:last-child {
+  padding: 0.75rem 1.75rem 1.75rem;
+}
+
+.forex-account-input {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 1rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background-color: #ffffff;
+  padding: 0.625rem 1rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: #0f1728;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.forex-account-input::placeholder {
+  color: #94a3b8;
+}
+
+.forex-account-input:focus {
+  outline: none;
+  border-color: #4f7cf7;
+  box-shadow: 0 0 0 3px rgba(18, 214, 160, 0.16);
+}
+
+@media (max-width: 640px) {
+  dialog.pf-dialog.forex-account-dialog > div > div:first-child {
+    padding: 1.25rem 1.25rem 0.5rem;
+  }
+  dialog.pf-dialog.forex-account-dialog > div > div:last-child {
+    padding: 0.75rem 1.25rem 1.25rem;
+  }
+}
+
+dialog.pf-dialog.forex-account-overview-dialog {
+  width: min(62rem, calc(100dvw - 1.5rem));
+  max-width: min(62rem, calc(100dvw - 1.5rem));
+  max-height: min(90dvh, 56rem);
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  color: #0f1728;
+  box-shadow:
+    0 24px 70px -16px rgba(15, 23, 42, 0.24),
+    0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+dialog.pf-dialog.forex-account-overview-dialog::-webkit-scrollbar,
+dialog.pf-dialog.forex-account-overview-dialog > div::-webkit-scrollbar,
+dialog.pf-dialog.forex-account-overview-dialog > div > div:last-child::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+dialog.pf-dialog.forex-account-overview-dialog > div {
+  max-height: min(90dvh, 56rem);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+dialog.pf-dialog.forex-account-overview-dialog > div > div:first-child {
+  flex-shrink: 0;
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+  padding: 1.5rem 4.25rem 1.125rem 1.75rem;
+  background: #ffffff;
+}
+
+dialog.pf-dialog.forex-account-overview-dialog > div > div:first-child > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+dialog.pf-dialog.forex-account-overview-dialog h1 {
+  width: 100%;
+}
+
+dialog.pf-dialog.forex-account-overview-dialog > div > div:first-child > button {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 20;
+  height: 2.25rem;
+  width: 2.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  color: #475569;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+dialog.pf-dialog.forex-account-overview-dialog > div > div:first-child > button:hover {
+  background-color: #eef2ff;
+  border-color: #c7cffc;
+  color: #0f1728;
+}
+
+dialog.pf-dialog.forex-account-overview-dialog > div > div:last-child {
+  flex: 0 0 auto;
+  overflow: visible;
+  padding: 1.25rem 1.75rem 1.75rem;
+}
+
+@media (max-width: 640px) {
+  dialog.pf-dialog.forex-account-overview-dialog > div > div:first-child {
+    padding: 1.25rem 3.75rem 1rem 1rem;
+  }
+  dialog.pf-dialog.forex-account-overview-dialog > div > div:first-child > button {
+    top: 1rem;
+    right: 1rem;
+  }
+  dialog.pf-dialog.forex-account-overview-dialog > div > div:last-child {
+    padding: 1rem 1rem 1.25rem;
+  }
+}
+
+.payout-card {
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    0 12px 28px -16px rgba(15, 23, 42, 0.16);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease;
+}
+
+.payout-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 14px -4px rgba(79, 124, 247, 0.12),
+    0 18px 36px -16px rgba(15, 23, 42, 0.22);
+}
+
+.payout-card-accent {
+  box-shadow:
+    0 10px 24px -10px rgba(79, 124, 247, 0.45),
+    0 18px 40px -16px rgba(79, 124, 247, 0.55);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.payout-card-accent:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 30px -10px rgba(79, 124, 247, 0.52),
+    0 24px 48px -16px rgba(79, 124, 247, 0.62);
+}
+
+.forex-overview-card {
+  border-radius: 1.125rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background-color: #ffffff;
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    0 10px 26px -14px rgba(15, 23, 42, 0.14);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+.forex-overview-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(79, 124, 247, 0.45);
+  box-shadow:
+    0 6px 14px -4px rgba(79, 124, 247, 0.1),
+    0 16px 34px -16px rgba(15, 23, 42, 0.18);
+}
+
+.forex-trade-form > fieldset:first-of-type > legend {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: #5c7cff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+}
+
+.forex-trade-form > fieldset:first-of-type label,
+.forex-trade-form > fieldset:nth-of-type(2) label {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  line-height: 1.25rem;
+}
+
+.forex-trade-form > fieldset:first-of-type .pf-input,
+.forex-trade-form > fieldset:nth-of-type(2) .pf-input {
+  min-height: 56px;
+  border-radius: 0.875rem;
+  background-color: var(--surface);
+}
+
+.forex-trade-form > fieldset:nth-of-type(2) > legend {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-transform: none;
+}
+
+/* Native modal dialog top-layer animation & scroll containment */
+dialog.pf-dialog {
+  opacity: 0;
+  margin: auto;
+  border: 1px solid var(--border);
+  border-radius: 1.125rem;
+  background-color: var(--surface);
+  color: var(--foreground);
+  padding: 0;
+  max-width: min(42rem, calc(100dvw - 2rem));
+  width: 100%;
+  max-height: min(90dvh, 52rem);
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--ease-smooth);
+  transition-behavior: allow-discrete;
+}
+
+dialog.pf-dialog > div {
+  max-height: inherit;
+  min-height: 0;
+  overflow: hidden;
+}
+
+dialog.pf-dialog > div > div:first-child {
+  flex-shrink: 0;
+}
+
+dialog.pf-dialog > div > div:last-child {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.pf-dialog {
+    transform: scale(0.95) translateY(6px);
+  }
+}
+
+dialog.pf-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.pf-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+  @starting-style {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1) translateY(0);
+    @starting-style {
+      transform: scale(0.95) translateY(6px);
+    }
+  }
+}
+
+dialog.pf-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(2, 6, 23, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: var(--motion-base);
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.pf-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(2, 6, 23, 0.56);
+  backdrop-filter: blur(4px);
+  @starting-style {
+    background-color: rgba(2, 6, 23, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  dialog.pf-dialog,
+  dialog.pf-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* Responsive container-queried data table */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(620px, 78vh);
+  container-type: inline-size;
+  border-radius: 0.875rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.pf-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.pf-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--surface-muted);
+}
+
+.pf-table th,
+.pf-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.pf-table thead th {
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pf-table tbody th {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+@container (width < 600px) {
+  .pf-table,
+  .pf-table thead,
+  .pf-table tbody,
+  .pf-table tr,
+  .pf-table th,
+  .pf-table td {
+    display: block;
+  }
+
+  .pf-table thead {
+    display: none;
+  }
+
+  .pf-table tbody tr {
+    margin: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background-color: var(--surface);
+  }
+
+  .pf-table tbody th {
+    background-color: var(--surface-muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pf-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pf-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .pf-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+}
+
+/* Personal Wallet Landing Page — Light Mint-to-Indigo Glass */
+.pw-landing {
+  color: #0f1728;
+  background-image:
+    radial-gradient(circle at 8% 4%, rgba(92, 124, 255, 0.14), rgba(0, 0, 0, 0) 34%),
+    radial-gradient(circle at 88% 8%, rgba(18, 214, 160, 0.15), rgba(0, 0, 0, 0) 30%),
+    radial-gradient(circle at 50% 42%, rgba(92, 124, 255, 0.06), rgba(0, 0, 0, 0) 40%),
+    linear-gradient(180deg, #fbfcff 0%, #f1f5fb 46%, #f8fafc 100%);
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+.pw-landing-grid-bg {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 20%, #000 35%, transparent 100%);
+}
+
+.pw-glass-surface {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 248, 253, 0.82) 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 20px 55px -18px rgba(15, 23, 42, 0.1);
+  backdrop-filter: blur(18px);
+}
+
+.pw-glass-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 249, 255, 0.86) 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.09);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease;
+}
+
+.pw-glass-card:hover {
+  border-color: rgba(92, 124, 255, 0.26);
+  box-shadow: 0 24px 52px -18px rgba(15, 23, 42, 0.14);
+}
+
+.pw-brand-cta {
+  background: linear-gradient(135deg, #4f7cf7 0%, #5c7cff 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 28px -8px rgba(79, 124, 247, 0.45);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    filter 0.18s ease;
+}
+
+.pw-brand-cta:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 16px 34px -8px rgba(79, 124, 247, 0.55);
+}
+
+.pw-section-badge {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(92, 124, 255, 0.24);
+  color: #3a57d5;
+  box-shadow: 0 6px 18px -8px rgba(92, 124, 255, 0.24);
+}

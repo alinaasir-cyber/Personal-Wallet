@@ -1,0 +1,527 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+}
+
+enum CategoryKind {
+  INCOME
+  EXPENSE
+  INVESTMENT
+}
+
+enum CategoryDomain {
+  INCOME
+  GYM
+  VACATION
+  HEALTH
+  DATE
+  INVESTMENT
+  CUSTOM
+}
+
+enum CryptoTradeSide {
+  BUY
+  SELL
+}
+
+enum ForexAccountType {
+  REAL
+  PROP_CHALLENGE
+  TRIAL
+}
+
+enum VacationParty {
+  SOLO
+  TWO_PEOPLE
+  GROUP
+}
+
+enum ForexTradeDirection {
+  BUY
+  SELL
+}
+
+enum ForexTradeStatus {
+  ACTIVE
+  WIN
+  LOSS
+  BE
+}
+
+enum ForexDataMode {
+  LIVE
+  BACKTEST
+}
+
+enum ForexPayoutStatus {
+  PENDING
+  APPROVED
+  PAID
+  DENIED
+}
+
+enum ForexRoutinePeriod {
+  MORNING
+  EVENING
+}
+
+enum ForexGoalCategory {
+  PERFORMANCE
+  PROCESS
+  HABITS
+  PAYOUTS
+}
+
+enum ForexGoalMeasure {
+  MANUAL
+  DAYS_JOURNALED
+  ROUTINE_DAYS
+  COMPLETED_STEP
+  NET_PNL
+  WIN_RATE
+  RECEIVED_PAYOUTS
+}
+
+enum ForexMood {
+  HAPPY
+  SAD
+  ANNOYED
+  EXCITED
+  CALM
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String?
+  image        String?
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  oauthAccounts       OAuthAccount[]
+  passwordResetTokens PasswordResetToken[]
+  categories          Category[]
+  subCategories       SubCategory[]
+  transactions        Transaction[]
+  cryptoTrades        CryptoTrade[]
+
+  forexAccounts     ForexAccount[]
+  forexPairs        ForexPair[]
+  forexChecklists   ForexChecklist[]
+  forexTrades       ForexTrade[]
+  forexPayouts      ForexPayout[]
+  forexCertificates ForexCertificate[]
+  forexNotes        ForexNote[]
+  forexRoutineSteps ForexRoutineStep[]
+  forexRoutineDays  ForexRoutineDay[]
+  forexGoals        ForexGoal[]
+  forexDailyEntries ForexDailyEntry[]
+  vacationTrips     VacationTrip[]
+}
+
+model OAuthAccount {
+  id                String   @id @default(cuid())
+  userId            String
+  provider          String
+  providerAccountId String
+  createdAt         DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  email     String
+  tokenHash String    @unique
+  codeHash  String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([email])
+  @@index([userId])
+}
+
+model Category {
+  id        String         @id @default(cuid())
+  userId    String
+  name      String
+  slug      String
+  kind      CategoryKind
+  domain    CategoryDomain @default(CUSTOM)
+  icon      String         @default("wallet")
+  color     String         @default("#10b981")
+  isDefault Boolean        @default(false)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subCategories SubCategory[]
+  transactions  Transaction[]
+
+  @@unique([userId, slug])
+  @@index([userId])
+}
+
+model SubCategory {
+  id         String   @id @default(cuid())
+  userId     String
+  categoryId String
+  name       String
+  slug       String
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category     Category      @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@unique([categoryId, slug])
+  @@index([userId])
+}
+
+model Transaction {
+  id                 String       @id @default(cuid())
+  userId             String
+  categoryId         String
+  subCategoryId      String?
+  kind               CategoryKind
+  title              String
+  amountUsd          Decimal      @db.Decimal(14, 2)
+  occurredAt         DateTime
+  notes              String?
+  paymentMethod      String?
+  vacationTripId     String?
+  medicalReceiptData String?
+  medicalReceiptName String?
+  datePhotoData      String?
+  datePhotoName      String?
+
+  // Specialized metadata fields for rich domain tracking
+  gymName      String? // e.g., Somlifitness
+  gymSubType   String? // MEMBERSHIP | GEAR | SUPPLEMENT | VITAMIN | OTHER
+  itemName     String? // e.g., Whey Protein, Creatine, Vitamin D3, Training Shoes
+  tripName     String? // Vacation trip title
+  venueName    String? // Restaurant / Place / Hospital / Date Venue
+  travelParty  String? // SOLO | TWO_PEOPLE | GROUP
+  healthFor    String? // SELF | OTHER
+  personName   String? // Beneficiary name if healthFor == OTHER
+  facilityType String? // HOSPITAL | CLINIC | PHARMACY | LAB | DENTAL | OPTICAL
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category     Category      @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  subCategory  SubCategory?  @relation(fields: [subCategoryId], references: [id], onDelete: SetNull)
+  vacationTrip VacationTrip? @relation(fields: [vacationTripId], references: [id], onDelete: SetNull)
+  cryptoTrade  CryptoTrade?
+  forexPayout  ForexPayout?
+
+  @@index([userId, occurredAt])
+  @@index([userId, categoryId])
+  @@index([vacationTripId])
+}
+
+model VacationTrip {
+  id          String        @id @default(cuid())
+  userId      String
+  name        String
+  destination String
+  startDate   DateTime
+  endDate     DateTime
+  budgetUsd   Decimal?      @db.Decimal(14, 2)
+  travelParty VacationParty @default(SOLO)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@index([userId, startDate])
+}
+
+model CryptoTrade {
+  id            String          @id @default(cuid())
+  userId        String
+  transactionId String?         @unique
+  coinId        String // CoinGecko coin id, e.g. bitcoin, ethereum, solana
+  coinSymbol    String // e.g. BTC, ETH, SOL
+  coinName      String // e.g. Bitcoin
+  side          CryptoTradeSide @default(BUY)
+  quantity      Decimal         @db.Decimal(20, 8)
+  entryPriceUsd Decimal         @db.Decimal(18, 8)
+  totalUsd      Decimal         @db.Decimal(14, 2)
+  occurredAt    DateTime
+  notes         String?
+  createdAt     DateTime        @default(now())
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transaction Transaction? @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+
+  @@index([userId, coinId])
+  @@index([userId, occurredAt])
+}
+
+model CryptoPriceCache {
+  coinId     String   @id
+  coinSymbol String
+  priceUsd   Decimal  @db.Decimal(18, 8)
+  change24h  Decimal? @db.Decimal(8, 4)
+  updatedAt  DateTime @updatedAt
+}
+
+// ==========================================
+// FOREX MODULE MODELS
+// ==========================================
+
+model ForexAccount {
+  id                 String           @id @default(cuid())
+  userId             String
+  name               String
+  accountType        ForexAccountType
+  challengeType      String? // Phase 1 | Phase 2 | Funded
+  website            String?
+  splitPercent       Int? // 75..100
+  drawdownAllowedPct Decimal?         @db.Decimal(6, 2)
+  targetPct          Decimal?         @db.Decimal(6, 2)
+  status             String // Active | Phase 1 | Phase 2 | Funded | Trial (active) | Passed | Inactive | Breached
+  startingBalance    Decimal          @db.Decimal(14, 2)
+  phaseStartPnl      Decimal          @default(0) @db.Decimal(14, 2)
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  user       User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tradeLinks ForexTradeAccount[]
+  payouts    ForexPayout[]
+
+  @@index([userId])
+}
+
+model ForexPair {
+  id        String   @id @default(cuid())
+  userId    String
+  symbol    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, symbol])
+  @@index([userId])
+}
+
+model ForexChecklist {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  rulesJson Json // string[]
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user   User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trades ForexTrade[]
+
+  @@index([userId])
+}
+
+model ForexTrade {
+  id               String              @id @default(cuid())
+  userId           String
+  tradeNo          Int
+  tradedAt         DateTime
+  dataMode         ForexDataMode       @default(LIVE)
+  session          String // London | New York | Asian | Sydney
+  symbol           String
+  direction        ForexTradeDirection
+  riskPct          Decimal             @db.Decimal(6, 2)
+  slPips           Decimal             @db.Decimal(10, 2)
+  tpPips           Decimal             @db.Decimal(10, 2)
+  entryTime        String?
+  lots             Decimal?            @db.Decimal(10, 2)
+  entryPrice       Decimal?            @db.Decimal(14, 5)
+  exitPrice        Decimal?            @db.Decimal(14, 5)
+  status           ForexTradeStatus    @default(ACTIVE)
+  pnlUsd           Decimal             @default(0) @db.Decimal(14, 2)
+  checklistId      String?
+  checkedRulesJson Json // string[]
+  grade            String // A+ | A | B | C | D | F
+  psychologyJson   Json // string[]
+  chartImageUrl    String?
+  notes            String?
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  checklist    ForexChecklist?     @relation(fields: [checklistId], references: [id], onDelete: SetNull)
+  accountLinks ForexTradeAccount[]
+
+  @@index([userId, tradedAt])
+  @@index([userId, dataMode])
+}
+
+model ForexTradeAccount {
+  id        String @id @default(cuid())
+  tradeId   String
+  accountId String
+
+  trade   ForexTrade   @relation(fields: [tradeId], references: [id], onDelete: Cascade)
+  account ForexAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([tradeId, accountId])
+  @@index([accountId])
+}
+
+model ForexPayout {
+  id              String            @id @default(cuid())
+  userId          String
+  accountId       String
+  transactionId   String?           @unique
+  propFirm        String
+  accountName     String
+  accountSize     Decimal           @db.Decimal(14, 2)
+  availableProfit Decimal           @db.Decimal(14, 2)
+  payoutAmount    Decimal           @db.Decimal(14, 2)
+  splitPercent    Int
+  traderShare     Decimal           @db.Decimal(14, 2)
+  requestDate     DateTime
+  payoutDate      DateTime
+  status          ForexPayoutStatus @default(PENDING)
+  paymentMethod   String // Crypto | Bank Transfer | Deel | PayPal
+  notes           String?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  account     ForexAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  transaction Transaction? @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+
+  @@index([userId, payoutDate])
+  @@index([accountId])
+}
+
+model ForexCertificate {
+  id            String   @id @default(cuid())
+  userId        String
+  certificateNo String
+  certType      String
+  issuedAt      DateTime
+  issuedBy      String
+  title         String?
+  imageData     String
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, certType])
+}
+
+model ForexNote {
+  id          String   @id @default(cuid())
+  userId      String
+  title       String
+  contentHtml String
+  color       String   @default("teal")
+  pinned      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+}
+
+model ForexRoutineStep {
+  id          String             @id @default(cuid())
+  userId      String
+  period      ForexRoutinePeriod
+  timeLabel   String
+  title       String
+  description String
+  tag         String
+  durationMin Int
+  sortOrder   Int
+  createdAt   DateTime           @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, period])
+}
+
+model ForexRoutineDay {
+  id                   String   @id @default(cuid())
+  userId               String
+  dateKey              String // YYYY-MM-DD
+  completedStepIdsJson Json // string[]
+  energyRating         Int?
+  focusRating          Int?
+  calmRating           Int?
+  disciplineRating     Int?
+  maxLossUsd           Decimal? @db.Decimal(14, 2)
+  maxTrades            Int?
+  onlyTakeRule         String?
+  focusTasksJson       Json // { id: string; text: string; done: boolean }[]
+  wentWell             String?
+  improve              String?
+  lesson               String?
+  updatedAt            DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, dateKey])
+  @@index([userId])
+}
+
+model ForexGoal {
+  id             String            @id @default(cuid())
+  userId         String
+  title          String
+  category       ForexGoalCategory
+  measureBy      ForexGoalMeasure
+  targetValue    Decimal           @db.Decimal(14, 2)
+  manualProgress Decimal           @default(0) @db.Decimal(14, 2)
+  startDate      DateTime
+  deadline       DateTime
+  routineScope   String            @default("MORNING") // MORNING | EVENING | BOTH
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model ForexDailyEntry {
+  id             String    @id @default(cuid())
+  userId         String
+  dateKey        String // YYYY-MM-DD
+  title          String
+  gratitude      String?
+  battlePlanJson Json // { accountId?: string; accountName?: string; balanceDetail?: string; tradesTarget?: string; pipsTarget?: string; riskPct?: string; riskAmount?: string }[]
+  focusTasksJson Json // { id: string; text: string; done: boolean }[]
+  mood           ForexMood @default(EXCITED)
+  affirmation    String?
+  tagsJson       Json // string[]
+  notes          String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, dateKey])
+}

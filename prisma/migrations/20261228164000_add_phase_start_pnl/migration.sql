@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "ForexAccount" ADD COLUMN IF NOT EXISTS "phaseStartPnl" DECIMAL(14,2) NOT NULL DEFAULT 0;
