@@ -896,6 +896,7 @@ export function LandingPage({ isAuthenticated }: LandingPageProps) {
             <a href="#faq" className="hover:text-[#0f1728]">FAQ</a>
             <Link href="/signin" className="hover:text-[#0f1728]">Sign in</Link>
             <Link href="/signup" className="hover:text-[#0f1728]">Create account</Link>
+            <Link href="/privacy-policy" className="hover:text-[#0f1728]">Privacy Policy</Link>
           </div>
         </div>
         <div className="border-t border-[#0f172a]/[0.06] py-4 text-center text-[12px] text-[#0f1728]/45">
